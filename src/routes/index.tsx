@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { business } from "@/lib/business";
 import { services } from "@/lib/services";
-import { photos } from "@/lib/images";
+import { heroPhoto, photos } from "@/lib/images";
 import { pageHead } from "@/lib/seo";
 import { ServiceMedia } from "@/components/service-media";
 import { EstimateForm } from "@/components/estimate-form";
@@ -97,18 +97,27 @@ function Index() {
 
 function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-primary">
-      {/* Authentic SGV job photo (white van loaded with junk) behind the whole hero.
-          NOTE: the supplied original is only 141x235px, so it is heavily enlarged here and
-          only works because of the dark overlay. Replace with a high-resolution original. */}
+    <section className="relative isolate overflow-hidden bg-charcoal">
+      {/* Hero background: full-bleed photo (see heroPhoto in lib/images.ts) under a charcoal-to-black
+          overlay. Until a high-resolution photo is supplied, only the charcoal gradient renders. */}
       <div className="absolute inset-0 -z-10" aria-hidden>
-        <img
-          src={photos.vanLoaded.src}
-          alt=""
-          fetchPriority="high"
-          className="h-full w-full object-cover object-[50%_62%] md:object-[50%_58%] lg:object-[50%_66%]"
+        {heroPhoto && (
+          <img
+            src={heroPhoto.src}
+            width={heroPhoto.width}
+            height={heroPhoto.height}
+            alt=""
+            fetchPriority="high"
+            className="h-full w-full object-cover object-[50%_60%] md:object-[50%_55%] lg:object-[50%_60%]"
+          />
+        )}
+        <div
+          className={
+            heroPhoto
+              ? "absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/75 to-black/90"
+              : "absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal to-black"
+          }
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/75 to-black/85" />
       </div>
 
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-8 px-4 py-10 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-16">

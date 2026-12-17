@@ -38,6 +38,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-ink: var(--accent-ink);
   --color-electric: var(--electric);
+  --color-charcoal: var(--charcoal);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -82,6 +83,8 @@
   --accent-ink: oklch(0.54 0.16 45);
   /* electric blue (logo #0062ee) */
   --electric: oklch(0.53 0.235 261);
+  /* neutral dark charcoal for photo hero overlays */
+  --charcoal: oklch(0.2 0.006 255);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0.003 255);
   --border: oklch(0.91 0.008 255);

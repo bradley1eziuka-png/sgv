@@ -117,6 +117,20 @@ export const photos = {
   },
 } satisfies Record<string, Photo>;
 
+// HERO PHOTO — PENDING. The supplied SGV photos are ~141px wide and look
+// pixelated when stretched full-width, and no suitable template image exists.
+// When the owner provides a high-resolution original, drop it in
+// /public/images/hero/ and set it here. Requirements: landscape, >= 1920x1080,
+// white cargo van loaded with household junk in a residential driveway,
+// natural light, no people, no third-party branding, no watermark.
+// Example:
+//   export const heroPhoto: Photo | null = {
+//     src: "/images/hero/sgv-junk-removal-van-loaded-driveway.jpg",
+//     width: 1920, height: 1080,
+//     alt: "SGV Junk Removal white cargo van loaded with household junk in a driveway",
+//   };
+export const heroPhoto: Photo | null = null;
+
 // Brand assets
 export const brand = {
   logo: {
