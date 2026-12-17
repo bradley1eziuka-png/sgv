@@ -98,12 +98,17 @@ function Index() {
 function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-primary">
-      {/* Brand background. No stock or low-resolution photo is stretched behind the hero;
-          replace with a high-resolution SGV job photo when one is available. */}
+      {/* Authentic SGV job photo (white van loaded with junk) behind the whole hero.
+          NOTE: the supplied original is only 141x235px, so it is heavily enlarged here and
+          only works because of the dark overlay. Replace with a high-resolution original. */}
       <div className="absolute inset-0 -z-10" aria-hidden>
-        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-electric/70" />
-        <div className="absolute -right-24 top-0 h-full w-40 skew-x-[-20deg] bg-electric/30" />
-        <div className="absolute -right-4 top-0 h-full w-12 skew-x-[-20deg] bg-accent/80" />
+        <img
+          src={photos.vanLoaded.src}
+          alt=""
+          fetchPriority="high"
+          className="h-full w-full object-cover object-[50%_62%] md:object-[50%_58%] lg:object-[50%_66%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/75 to-black/85" />
       </div>
 
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-8 px-4 py-10 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-16">
@@ -117,7 +122,8 @@ function Hero() {
           </Reveal>
           <Reveal delay={80}>
             <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.04] tracking-tight text-primary-foreground sm:text-5xl lg:text-[3.6rem]">
-              Professional Junk Removal in the San Gabriel Valley
+              Professional Junk Removal in the{" "}
+              <span className="text-accent">San Gabriel Valley</span>
             </h1>
           </Reveal>
           <Reveal delay={120}>
